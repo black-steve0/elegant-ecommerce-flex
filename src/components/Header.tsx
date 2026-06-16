@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingBag, User as UserIcon, Globe, ShieldCheck } from "lucide-react";
+import { ShoppingBag, User as UserIcon, Globe, ShieldCheck, Search } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useCart } from "@/lib/cart";
 import { useAuth } from "@/lib/auth";
@@ -18,9 +18,14 @@ export function Header() {
           {t("brand")}
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
+          <Button variant="ghost" size="sm" asChild>
+            <Link to="/search" search={{ q: "" }} aria-label={t("search")}>
+              <Search className="h-4 w-4" />
+            </Link>
+          </Button>
           <Button variant="ghost" size="sm" onClick={() => setLang(lang === "en" ? "ar" : "en")}>
             <Globe className="h-4 w-4" />
-            <span className="ms-1 text-xs font-medium">{lang === "en" ? "العربية" : "English"}</span>
+            <span className="ms-1 text-xs font-medium hidden sm:inline">{lang === "en" ? "العربية" : "English"}</span>
           </Button>
           {isAdmin && (
             <Button variant="ghost" size="sm" asChild>

@@ -54,6 +54,8 @@ export type Database = {
           name_ar: string
           name_en: string
           price: number
+          section_ar: string
+          section_en: string
           stock: number
           updated_at: string
         }
@@ -69,6 +71,8 @@ export type Database = {
           name_ar: string
           name_en: string
           price: number
+          section_ar?: string
+          section_en?: string
           stock?: number
           updated_at?: string
         }
@@ -84,6 +88,8 @@ export type Database = {
           name_ar?: string
           name_en?: string
           price?: number
+          section_ar?: string
+          section_en?: string
           stock?: number
           updated_at?: string
         }
